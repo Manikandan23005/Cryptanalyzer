@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Cryptanalyzer — Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body { background:#0b1220; color:#e6eef6; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; }
+    .card { background: #0f1724; border-radius: 12px; padding: 18px; transition: 0.18s; box-shadow: 0 6px 18px rgba(2,6,23,0.7);}
+    .card:hover { transform: translateY(-6px); box-shadow: 0 14px 34px rgba(2,6,23,0.9);}
+    a { text-decoration: none; color: inherit; }
+  </style>
+</head>
+<body class="min-h-screen p-6">
+  <header class="flex items-center justify-between mb-6">
+    <h1 class="text-3xl font-bold text-cyan-300">🔐 Cryptanalyzer</h1>
+    <div class="text-sm text-gray-400">Local development dashboard</div>
+  </header>
+
+  <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <a href="/aes" class="card p-6">
+      <h2 class="text-xl font-semibold text-cyan-200">AES Analyzer</h2>
+      <p class="text-sm text-gray-300 mt-2">Chosen/plaintext oracle attack UI.</p>
+    </a>
+
+    <a href="/rsa" class="card p-6">
+      <h2 class="text-xl font-semibold text-cyan-200">RSA Tools</h2>
+      <p class="text-sm text-gray-300 mt-2">RSA factorization & PEM extraction.</p>
+    </a>
+
+    <a href="/hash" class="card p-6">
+      <h2 class="text-xl font-semibold text-cyan-200">Hash Attacks</h2>
+      <p class="text-sm text-gray-300 mt-2">Dictionary, rainbow tables, HMAC brute-force, birthday attack.</p>
+    </a>
+
+    <a href="/encode" class="card p-6">
+      <h2 class="text-xl font-semibold text-cyan-200">Encoding / Decoding</h2>
+      <p class="text-sm text-gray-300 mt-2">Base64, hex, URL encode/decode.</p>
+    </a>
+  </main>
+
+  <footer class="mt-8 text-sm text-gray-500">
+    © 2025 — Run locally, do not expose to the internet without proper hardening.
+  </footer>
+</body>
+</html>
