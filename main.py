@@ -90,7 +90,7 @@ def main():
             rsa_e(args.c, args.e)
 
         else:
-            print("Insufficient or incorrect arguments for rsa command.")
+            print("Insufficient or an incorrect arguments for rsa command.")
             parser.print_help()
        # Dispatch
     elif args.command == 'crack':
