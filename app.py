@@ -7,6 +7,7 @@ from werkzeug.utils import secure_filename
 import io
 import sys
 from contextlib import redirect_stdout
+from config import get_config
 
 # Import your modules
 # Make sure modules/ is a package (contains __init__.py) OR adjust Python path
@@ -28,12 +29,14 @@ except Exception as e:
     rsa_module = load_module_from_path("rsa", os.path.join(base, "rsa.py"))
     hash_module = load_module_from_path("hashAttacker", os.path.join(base, "hashAttacker.py"))
 
-UPLOAD_FOLDER = os.path.join(os.getcwd(), "uploads")
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+# Load configuration
+config = get_config(os.environ.get('FLASK_ENV', 'development'))
+
+# Create uploads folder
+os.makedirs(config.UPLOAD_FOLDER, exist_ok=True)
 
 app = Flask(__name__, static_folder="static", template_folder="templates")
-app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
-app.config['MAX_CONTENT_LENGTH'] = 200 * 1024 * 1024  # 200 MB limit for uploads
+app.config.from_object(config)
 
 # ---------- Helpers ----------
 def run_and_capture(func, *args, **kwargs):
@@ -287,4 +290,4 @@ def api_encode(op):
 # ---------- Run ----------
 if __name__ == "__main__":
     # run in debug for development only
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host=config.HOST, port=config.PORT, debug=config.DEBUG)
